@@ -274,7 +274,7 @@ jobs:
           python-version: "3.12"
 
       - name: Download interop vectors
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: interop-vectors
           path: interop/vectors
@@ -331,7 +331,7 @@ jobs:
           cache-dependency-path: sdks/js/package-lock.json
 
       - name: Download interop vectors
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: interop-vectors
           path: interop/vectors
