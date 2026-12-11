@@ -78,7 +78,7 @@ jobs:
         run: cargo cyclonedx --format json
 
       - name: Upload SBOM artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sbom
           path: "**/bom.json"
@@ -234,21 +234,21 @@ jobs:
         run: cargo run -p qvault-vectors --bin key_vectors --release -- --out interop/key-vectors
 
       - name: Upload vectors artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: interop-vectors
           path: interop/vectors/
           retention-days: 1
 
       - name: Upload format vectors artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: format-vectors
           path: interop/format-vectors/
           retention-days: 30
 
       - name: Upload key vectors artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: key-vectors
           path: interop/key-vectors/
