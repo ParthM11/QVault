@@ -411,7 +411,28 @@ version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
 dependencies = [
- "foreign-types-shared",
+ "foreign-types-shared 0.1.1",
+]
+
+[[package]]
+name = "foreign-types"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d737d9aa519fb7b749cbc3b962edcf310a8dd1f4b67c91c4f83975dbdd17d965"
+dependencies = [
+ "foreign-types-macros",
+ "foreign-types-shared 0.3.1",
+]
+
+[[package]]
+name = "foreign-types-macros"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ea5190182e6915eb873ddbc16e23b711b6eb1f9c00a0d0a3a91b5f6228475225"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -419,6 +440,12 @@ name = "foreign-types-shared"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+
+[[package]]
+name = "foreign-types-shared"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
 
 [[package]]
 name = "form_urlencoded"
@@ -827,7 +854,7 @@ checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
 dependencies = [
  "bitflags",
  "cfg-if",
- "foreign-types",
+ "foreign-types 0.3.2",
  "libc",
  "openssl-macros",
  "openssl-sys",
@@ -937,7 +964,7 @@ dependencies = [
 
 [[package]]
 name = "qvault"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault-container",
  "qvault-core",
@@ -946,7 +973,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-api"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "axum",
  "base64",
@@ -963,7 +990,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-bench"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault",
  "qvault-core",
@@ -971,7 +998,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-cli"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "clap",
  "hex",
@@ -985,7 +1012,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-container"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault-core",
  "qvault-signatures",
@@ -994,14 +1021,14 @@ dependencies = [
 
 [[package]]
 name = "qvault-core"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "zeroize",
 ]
 
 [[package]]
 name = "qvault-keymanager"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault-core",
  "qvault-provider",
@@ -1010,11 +1037,11 @@ dependencies = [
 
 [[package]]
 name = "qvault-provider"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "aes-gcm",
  "argon2",
- "foreign-types",
+ "foreign-types 0.5.0",
  "getrandom 0.4.4",
  "hkdf",
  "ml-dsa",
@@ -1031,14 +1058,14 @@ dependencies = [
 
 [[package]]
 name = "qvault-signatures"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault-core",
 ]
 
 [[package]]
 name = "qvault-vectors"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault",
  "qvault-core",
@@ -1049,7 +1076,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-wasm"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "getrandom 0.2.17",
  "getrandom 0.4.4",
