@@ -1,0 +1,345 @@
+# QVault CI
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Clippy pure-Rust provider
+        run: cargo clippy -p qvault-provider --no-default-features --features pure --all-targets -- -D warnings
+
+      - name: Run tests
+        run: cargo test --workspace
+
+      - name: Test pure-Rust provider
+        run: cargo test -p qvault-provider --no-default-features --features pure
+
+  security:
+    name: Rust dependency audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      issues: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+
+      - name: Audit Rust dependencies
+        uses: rustsec/audit-check@v2.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Rust toolchain (for SBOM)
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+
+      - name: Install cargo-cyclonedx
+        run: cargo install cargo-cyclonedx --locked
+
+      - name: Generate SBOM (CycloneDX)
+        run: cargo cyclonedx --format json
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: "**/bom.json"
+          retention-days: 30
+
+      - name: Install cargo-deny
+        run: cargo install cargo-deny --locked
+
+      - name: Check licenses, bans, and sources
+        run: cargo deny check licenses bans sources
+
+  release-prep:
+    name: Release packaging checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+
+      # Full `cargo publish --dry-run` cannot resolve unpublished path
+      # deps from crates.io; it must be run at release time in dependency
+      # order. `cargo package --list` verifies file inclusion and
+      # manifest parseability for every publishable crate.
+      - name: cargo package file check (all publishable crates)
+        run: |
+          for crate in qvault-core qvault-provider qvault-container \
+              qvault-signatures qvault-keymanager qvault-cli qvault-api \
+              qvault qvault-wasm; do
+            echo "=== cargo package --list -p $crate ==="
+            cargo package --list -p "$crate" | head -20
+          done
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install maturin
+        run: pip install "maturin>=1.7,<2.0"
+
+      - name: Python sdist dry-run
+        working-directory: sdks/python
+        run: maturin sdist --out dist
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sdks/js/package-lock.json
+
+      - name: JS SDK package dry-run
+        working-directory: sdks/js
+        run: |
+          npm ci
+          npm run build
+          npm pack --dry-run
+
+  fuzz:
+    name: Fuzz smoke test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install nightly Rust toolchain
+        uses: dtolnay/rust-toolchain@nightly
+
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+
+      - name: Fuzz container inspection
+        working-directory: fuzz
+        run: cargo +nightly fuzz run inspect -- -max_total_time=60 -timeout=10
+
+      - name: Fuzz container decryption
+        working-directory: fuzz
+        run: cargo +nightly fuzz run decrypt -- -max_total_time=120 -timeout=10
+
+  web:
+    name: Web (WASM + Next.js)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+
+      - name: Build WASM module
+        run: cargo build -p qvault-wasm --target wasm32-unknown-unknown --release
+
+      - name: Install wasm-bindgen-cli
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: Generate JS bindings
+        run: wasm-bindgen --target web --out-dir web/public/pkg target/wasm32-unknown-unknown/release/qvault_wasm.wasm
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Lint web app
+        working-directory: web
+        run: npm run lint
+
+      - name: Build web app
+        working-directory: web
+        run: npm run build
+
+      - name: Test WASM bindings
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+        run: cargo test -p qvault-wasm --target wasm32-unknown-unknown --release
+
+  vectors:
+    name: Interop vectors
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+
+      - name: Generate interop vectors
+        run: cargo run -p qvault-vectors --bin qvault-vectors --release -- --out interop/vectors
+
+      - name: Generate .qvault format vectors
+        run: cargo run -p qvault-vectors --bin format_vectors --release -- --out interop/format-vectors
+
+      - name: Generate .qkey format vectors
+        run: cargo run -p qvault-vectors --bin key_vectors --release -- --out interop/key-vectors
+
+      - name: Upload vectors artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: interop-vectors
+          path: interop/vectors/
+          retention-days: 1
+
+      - name: Upload format vectors artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: format-vectors
+          path: interop/format-vectors/
+          retention-days: 30
+
+      - name: Upload key vectors artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: key-vectors
+          path: interop/key-vectors/
+          retention-days: 30
+
+  python:
+    name: Python SDK
+    needs: vectors
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download interop vectors
+        uses: actions/download-artifact@v4
+        with:
+          name: interop-vectors
+          path: interop/vectors
+
+      - name: Install maturin
+        run: pip install "maturin>=1.7,<2.0"
+
+      - name: Check Python SDK formatting
+        run: cargo fmt --manifest-path sdks/python/Cargo.toml -- --check
+
+      - name: Build wheel
+        working-directory: sdks/python
+        run: maturin build --release --out dist
+
+      - name: Install wheel and test
+        working-directory: sdks/python
+        run: |
+          pip install dist/*.whl pytest
+          python -m pytest tests -v
+
+  js:
+    name: JavaScript SDK
+    needs: vectors
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+
+      - name: Build WASM module
+        run: cargo build -p qvault-wasm --target wasm32-unknown-unknown --release
+
+      - name: Install wasm-bindgen-cli
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: Generate JS bindings (nodejs target)
+        run: |
+          wasm-bindgen --target nodejs --out-dir sdks/js/pkg target/wasm32-unknown-unknown/release/qvault_wasm.wasm
+          # The nodejs target emits CommonJS; mark pkg/ as CJS so Node's
+          # require() treats it correctly under the SDK's "type": "module".
+          printf '{"type":"commonjs"}' > sdks/js/pkg/package.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sdks/js/package-lock.json
+
+      - name: Download interop vectors
+        uses: actions/download-artifact@v4
+        with:
+          name: interop-vectors
+          path: interop/vectors
+
+      - name: Install SDK dependencies
+        working-directory: sdks/js
+        run: npm ci
+
+      - name: Build and test SDK
+        working-directory: sdks/js
+        run: npm test

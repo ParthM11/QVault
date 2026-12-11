@@ -1,0 +1,37 @@
+/blueprint.md
+/target
+**/*.rs.bk
+Cargo.lock.bak
+
+# Node / web
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+web/public/pkg/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test artifacts
+coverage/
+*.profraw
+*.profdata
+blueprint.md
+interop/vectors/
+sdks/js/pkg/
+sdks/js/dist/

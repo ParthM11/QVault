@@ -1,0 +1,3 @@
+# QVault binary artifacts must never undergo line-ending conversion.
+*.qvault binary
+*.qkey binary

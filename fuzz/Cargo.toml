@@ -1,0 +1,31 @@
+[package]
+name = "qvault-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+qvault-container = { path = "../crates/qvault-container" }
+qvault-core = { path = "../crates/qvault-core" }
+qvault-provider = { path = "../crates/qvault-provider", default-features = false, features = ["pure"] }
+
+# This crate is intentionally excluded from the main workspace; cargo-fuzz
+# manages its own target directory and lockfile.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "inspect"
+path = "fuzz_targets/inspect.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "decrypt"
+path = "fuzz_targets/decrypt.rs"
+test = false
+doc = false

@@ -1,0 +1,23 @@
+[package]
+name = "qvault-vectors"
+description = "Generates cross-language interop test vectors for QVault SDKs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "qvault-vectors"
+path = "src/main.rs"
+
+[dependencies]
+qvault = { path = "../qvault", version = "0.1.0" }
+qvault-core = { path = "../qvault-core", version = "0.1.0" }
+qvault-keymanager = { path = "../qvault-keymanager", version = "0.1.0" }
+qvault-provider = { path = "../qvault-provider", version = "0.1.0" }
+serde_json = "1"

@@ -1,0 +1,16 @@
+[package]
+name = "qvault"
+description = "High-level Rust SDK for QVault post-quantum encrypted containers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+qvault-container = { path = "../qvault-container", version = "0.1.0" }
+qvault-core = { path = "../qvault-core", version = "0.1.0" }
+qvault-provider = { path = "../qvault-provider", version = "0.1.0", default-features = false, features = ["pure"] }

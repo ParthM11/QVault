@@ -1,0 +1,153 @@
+{
+  "containers": {
+    "empty": {
+      "file": "empty.qvault",
+      "size": 1462
+    },
+    "meta": {
+      "file": "meta.qvault",
+      "size": 2532
+    },
+    "multi": {
+      "file": "multi.qvault",
+      "size": 201526
+    },
+    "signed-mldsa": {
+      "file": "signed-mldsa.qvault",
+      "size": 14999
+    },
+    "signed-slh": {
+      "file": "signed-slh.qvault",
+      "size": 17630
+    },
+    "single": {
+      "file": "single.qvault",
+      "size": 1578
+    }
+  },
+  "files": {
+    "empty": "empty.qvault",
+    "meta": "meta.qvault",
+    "multi": "multi.qvault",
+    "signed-mldsa": "signed-mldsa.qvault",
+    "signed-slh": "signed-slh.qvault",
+    "single": "single.qvault"
+  },
+  "format": "qvault-format-vectors/1",
+  "keys": {
+    "ml_dsa_65_signer": {
+      "private_hex": "b108c83e69b3606394ce43d270d650f7ff4bf84175119ba58a6f7e3d02d6a4a1",
+      "public_hex": "8b71e5028e4b429883a12e01b750dc6b1eff45ad33a129b7405ae798f8b3d3f886fcfba79f2e28e5cc1be6eccff52edf646950a88eac12a8c05a4df975fb71b0ee015d0714896d7bcce0977b79630a5c7243f4ff311668fe27a97b307f9cc345e53b8806d4f94527f74ef1d1eb6b97ec364d4439fc4f3f6d626a90ae5d6f997286c73dcd243de51d788296ce5dd7d492405e91564d5709b31403950c1db3f9e7dc4f77f75033610bb028e79772de16522719c5ab9376366ee3d1b308f10a40947f6799470e948000e09143941d2014844e3940de1b3b2afbf6eac603ec36fbcc0779ddccb77b8d83964cb9d74bdae0568b79369683991fcde8a8bc0da400397aaf36dd8979ff1df43a6f947ea71c981b1f96f4583087e9e36a23ecff82297d3db820a19eb65f068ddfcc8abcfc869d1179767e3f2ded9bb3d9b8e16a0b1c22fd645a5c29deecf35c3466d2b53d130dab20bbf18a5fe88290805364580acb92fcb818159c32350c25ecf450a03975692b5d4c2968d35a10190a516b47bf0b92d6a8e01c43c19ee55cf3c6ad11d1a98297254e524af7e935a27ee8f68718c91c922855144bf413ded5526d5d64b529e27f299add6421aeb43435fccd99e5738e6d2e251eb0fac368ee4ae920dc065c4e1b06ae38f6630b0bb7657bc3239591567243af3536ea272e8e62e32e781aac2dacdf04a8848dcaf55b141803fd69e4d94375ec446f0643541c72a9447d9ccd582962bf67e12aca15c8f488e1d1b3b56c013f19fca4cd0196ecdcfe138557dd5db9c7829cd8f733523de990b8a88f93c92286a0ece488a26f33e22294650950a4eba15e1079398756fa8b2843e86dbd42a8181dd9d397ed6010c2bc086ab0b4994e0776b944667e49c6deb2d7f6d7e4ab74a56d5ec10f887b3f73a9fb3bb3d0ea7ae056cea30caae01afedeea39387793719effeccda6d8df5f7110915bf7c13613344cb00ffe8eaf58e3afef979187a41cdb73cab459292daa754a55e36cb67a7cdb37b4096c4dfd1c1f3fe5183ab9559d321cd11e8296e019069d323d873849c465d1802de35d7b28481a8e8bc4e4252cb8dcb86d40fb70a079b36e6c09aa578a8de977ffdaf86ad9bb95e1df6b1c93b226401ec1b9def9fc7277e0a4f1d7f2f715febe03087547f451456aad1f188f342781fade93c2432a6c34e9271625731ce93d5a3c25f468c41885bed49c71a406802fca782e938b4aa341649dd8f1ddbf1629ccca0fc9d920af33bb4ec482d8988098a9d795549b7fd4902fc80a868a7e8ca1ee499bbe068719402bf2d06a1192149948c862416d39bcc3442d20bbac85d5b3ebd0481a55e13adaccc5edccaebe2e96337a8d3033e5d83e0bd5ab8827a406af6bcf4cd73bb014bc3c88204feb57939ab67462a3b84e7c7f827e77dd24acb7dcc02e8ca307d107b78fe170a27da027b018d99b4f3f638aa55f5bc255d8a3596881b777c86861171fd9cc4aede0d8cbade6abdaabc5ff1283f23daa1c3cfc957a25dbd14767ed3f6418500de31c9f57c7ea54fc51128c8771948b61ea4940de1197e33ada5f8b204dfe48d35034c4f9a5110452060ae99a30ee391c2c9fe3fb28cd0b97a28120c283db566c0c6162a53698004a377c3c5dd34b9088dff13b1a77e15c86c7e1f2baab83a607f7f370c0d8dbef7aefe9ba0a3f44324ec6201bb1fb991dbf668b5771451364f9a925d8b1cb2c93c1c5b228b3ced954c013fdd3515d6f774ab3300393a5fd6beec036d4fa3b5b6aa8b5a022738e2c8f0fa62aee6e3f70926aea03632cdb9a8a81fe61bff74672db2f7288f97a6461d3204a4a010d2cc25b69352bb0f2b923e207600c6a13675aef654e9d9c25ba99d87f133f6585204e961579b88ba0f3db40723b8260b55c24e581b6f0589b0fc4fa45bca64c31bbbee3baf52efc4f985d03b05ce788b4619c7628de6992441cc9641c55a3fe5a2f835ad94eb12d022b0c5fb13b150c8ca0f663fb96c9c90467c6909822526d214f9df44ce58c07d7f25df37c43809a7620a337063c1e47c2d5a9c65dcc2ac264ab77cd338b6da144f8560dd60e25c7643dbf833b3be10329bfb074d88634921a54879875f4e2851c099056d337b7a4c691e112da972ce11543a5bd7280c442ff0176cf89b2ae4137231fbe16b5e5afb73ca1cc29502d9784882aec4506590230176d1d41079dd04afef6e4ee814a6e60b6af22b59ff742090ec7a964da404d5011e721c0c21270c3bfa508b65cdc15d83d42353843105f30f8a6c8f07faa525d8f7ed144cf5a01bbcb3c66222a290d49f044ee6f07f9fbf69e9aa27928ef5b378be6347f2cad268c147f79cf942e43cc3cc23acbcaf2c5b0c46dc7f45a31f2add3400b2dd972346bc98a6aa0d7801bd8e328ebae6981455b19766fbfcbab49e1ee8c35c6873d3a83462f6be5a053041b0462020de03564c81ea3aff48048ec76237d65a691ec5df41b54fee29941657296e7b973bd38c7ca36d39523f4ebd0e70e8ad52632e7eb312dc3165f572ca2b3afc36a4dcc52a1af274a305cc4de4baeb7fedea2f74671ad95a10dbf15d5baa96132e96951310928795d225f3e46aaee626fa764d71709b13d3d83b24458005b6ed3a237b525d9af61df717355507e2a2126a1fe4c881ee544979f83247a8d2a0e9c8e3af7191019f2334d23ae4867441ac3474b08b43e335a42397356343c974c1323e4d1d4c2d0b62d6a54de3b552a6470be0323e096bbf23a046ec00d0e"
+    },
+    "recipient_private_hex": "c6ce9fc09710b971087e1af3ebc0782badd7e823782be0e84f57e21ee210aae2af189f0478c2d74319a394134a4a4bb464c3de070277caf6975c2151f7d03df6",
+    "slh_dsa_sha2_128s_signer": {
+      "private_hex": "86c29381d2eb09b9a4fef3e296dea7466b6c094a85bef990a4e8562c3096b5c574d578b5befd6b9e7c93b2cccd1db4bc0c1716b8aee3ec264e6e3aab5a9e59f0",
+      "public_hex": "74d578b5befd6b9e7c93b2cccd1db4bc0c1716b8aee3ec264e6e3aab5a9e59f0"
+    },
+    "wrong_ml_dsa_65_public_hex": "71826d51ebd7cef40a334cabbec13bf0f24ec267a1e5a3dfe71526e5f2ceb8f2c9e624cb026c484dd9fc18346407ab43341e3329fc98b0d61a4d4cce9085c7c6a8bb5658a0161f0d482ad8c387dbf63a8263b301cce9684aa0bc747d4a554f77e93814a92b217492823b084a79aea91b345bb9fbac8b9af34e47a6a65f11b3edab155724b83dc96c3c57ae8e481530e3446bec26d348562529d067df9e0679a58eccf912530fb67075541585a0e892838a6b9baee69ba3a43595c598c7daa6e7003ef0560d439b3e74f512c72ba3de6b6e814d5104d4cd3adcc393dc363774232c9510e554394c4a5f146011ff29d3b1f24caacd3a26785bd50a539a98874212728dc5bd223467d692198510a198c3acfca51df670a039ac9099f26e18e72e13ac36f707689080f9a6b94f836895bb49c319c5ea0158398492ed3d3aee30a45a0c885228b6e22e78a743a20bbcbf0a7fbc2ec0cfa3fc16d07f31f300132be6a29f412602a9f68744bc477c5ddf83d3bbf9faa178a709c6bbe24167db77547c9717fb8366e31329f22ff625f28d35ca9596b61fabe719c569f75e2b3dd6d79a8c517ade497bca65958585c718a89b7e52f754c7a020e61fd7731fdd257e3fa68d2253db376f577300a466eb7fb531b33e1cbb57097cae6cd5291eb024e1869486d3af3a2d3520059c9f25a9815fb35b64e488f6163c0b2b809a4f250f3489882fdf56b618268bc95d65a233c22088669751beb6e5dbe9a1994975bce8c8f4745d8fe69646663b1f35228050e5f0dd8ea5933580d325d87d83e92e90fcec402249dc857e53ad86befccc2ba03ab2dba4ace34ee292d387e9145129ed59327a9c692b502c0adf79f255dd404b0160659b798fa08cbd4406da8bbafdbd67f0f31999ca1a7e51bf1ee3af9e4d3a6b6aead8d62401ec977625dc0ad927006dfc6165c70da4fd5df5fb587c8fdc5381366d0ee3ee6529ebd69fdbf3e7b2f67a3d54afa9956b3ecf29585ad0720ec7ffc94eca6a0b27d9b29009c220e28cabbf8bc9f186127f257a5a5be78fb2b7b4bf9cfa86ec148a8bf9ae428aa199138a49e42f06e2ac629aac3830facae331fd264049c04280c302d6ffca16957c35b3aef365d17b9372514a7ce03e5bae23bd4fe61dbe0bee96f146888744b17b841de752e2013a1251186a708181ed579d18064226ea1172d7906f0f3468d1d29b5f79338a8c0fc437cc449227665e7cd6fd9d681fdab709f1c509f4500917740665719e79e1f9b1cf1e48cf2898ca350ff75c47e0b5a016c12a0fa6de7db6aab423a773b04232dc36b09a1f86c00e6ee27708c2c58b3281c81aab272bca884a883f18c47c34eb74e9bf65cef19ef783ecad713cf401fe53d4f115cbf562b448bdf0ceb11d4f37f53746e516eda752bac7a02462ddd02a35c12cfbbf4733f23e78aab0eab592d85a1fcbd63bbf1038ee5b5721478c3f54391c46f72794175a40cc40d92c7ac1a12efa8d158ad1598fa3832cab1b44bb8453062620c98fbfc907caf59d5aec287114c80a24615e55ffc2912e4fdf65a3233becbbfbc0b2bb3a36b803a215ba0e2851f2859a0ce374899318184be0d547422541546d79bf7b4068873aae6d7c417f78938ecd2e405976f07f8fcf77be8b1c5bd176df1ad1da1555f93517b6c35b11a16ea277d3b60ee4c752aff77b348787f68ca1f976a8defacd8543914719dd977344a7f4f7452bf1a5296f633e84f4974e877914e716556b372cc247da70a60afbd4697ce690d7ab51f9e795da794e3e27b9f984ece965b02d88ed7e2c11c413a8f55e98b5df3b1422d55c2c72180c6d416d84e041cd8970a62519656f7c67f689576a9ab77e0a1e54a0532d06a16423ab59567a022655b2fdfa8d89331f781f603d88688ba17c11771dc6a23e0479adb8bb6d75a18a0254abe5bf159c6ae9039c095c7e408d97fe6fe64f419d4ef816fce8d297e1d38a3784edb7866b0afa85b55a35857bcfa69a89b0a33b9cb7b89ddc3d1a59f96b4ccccbdd4d48bb4b0dde6d8853bfee080f41b29ba1f2da39ce0f5f926450deade9e6670948313ee7891f1292e07c623c641ae29336b43b985793cbf4d0c311667e13481e5b73cf40a665a5ab8cc18e72da7a4ecdbb8f0a36b50c234cdef1e9ff35fda55fc2f7f7d925274306810777cc9a1b5f5f97182f626234cf2ebc206a1e42fe541a5279656735ac688e0ba2114b39d16b07f00897c909cff89674c5ff8f0d7016f724437c796d1bb5ecd5ada2c479fe8bd5db97864df69c395a9211eb089297451e163878e2a66d1ff77bc9a9b241b35cf32b1c0d958cb1e87f98773a42f447b75aa3015324672580b7c1760c0ca9d272b5991d95c788fd646bd7603f823bc530a7bacdaac87a26e952425a885fc52112198fd65d919c267201a2babeeddbbd215468a0f48dd3347a0880e2569375007b58b10315c05063e99a1f2e5c92d62f345ff2a86b232fbd96d4f05318d43543e58b979646c4a0ae33da9e9751381badfe1e1b2790bbb6d53d8f235e526994ed87edc27d71830a26a2d0463e4f336abcdac3055c62d701c9be2dec526c1b900fa4902d3d631d25f6b0a38d13f17984d28349fa431a01a55bee5f7be37c9599851f1ce1e7e711cc9d2004f3c6323d16604c7476ec9e571d159e1b45965d19e23e91615000c516f3a4e951ad843e8374e7606b374fc5ba7d7fb9b2636b76fe0694f13a256f3e1ae92bf952a9e8ac3cd274ac67a3322d51b39c",
+    "wrong_recipient_private_hex": "405a7a162ca7abbd54013007a00a821df1bd5c0e096c896aeeb92722ea20a5ea1ca2cc099339ff32bd6bbe44fa912c318bad80dc0f2efb0c85fb79d1e50c760b"
+  },
+  "negative": {
+    "bitflip-chunk": {
+      "base": "multi.qvault",
+      "expect": "decrypt_error",
+      "file": "negative/bitflip-chunk.qvault",
+      "note": "single bit flipped in chunk ciphertext"
+    },
+    "duplicate-chunk": {
+      "base": "multi.qvault",
+      "expect": "decrypt_error",
+      "file": "negative/duplicate-chunk.qvault",
+      "note": "first chunk record duplicated"
+    },
+    "header-alg-id": {
+      "base": "multi.qvault",
+      "expect": "decrypt_error",
+      "file": "negative/header-alg-id.qvault",
+      "note": "unknown kem_alg 0x7777 in header"
+    },
+    "sig-tamper": {
+      "base": "signed-mldsa.qvault",
+      "expect": "decrypt_error",
+      "file": "negative/sig-tamper.qvault",
+      "note": "byte flipped inside signature"
+    },
+    "swap-chunks": {
+      "base": "multi.qvault",
+      "expect": "decrypt_error",
+      "file": "negative/swap-chunks.qvault",
+      "note": "first two chunk records exchanged"
+    },
+    "trailing-garbage": {
+      "base": "multi.qvault",
+      "expect": "decrypt_error",
+      "file": "negative/trailing-garbage.qvault",
+      "note": "bytes appended after manifest"
+    },
+    "truncate": {
+      "base": "multi.qvault",
+      "expect": "decrypt_error",
+      "file": "negative/truncate.qvault",
+      "note": "file truncated mid-stream"
+    },
+    "wrong-recipient-key": {
+      "expect": "decrypt_error",
+      "file": "multi.qvault",
+      "note": "container decrypted with an unrelated ML-KEM private key",
+      "use_key": "wrong_recipient_private_hex"
+    },
+    "wrong-sig-key": {
+      "base": "signed-mldsa.qvault",
+      "expect": "decrypt_error",
+      "file": "negative/wrong-sig-key.qvault",
+      "note": "signer public key swapped for an unrelated ML-DSA-65 key"
+    }
+  },
+  "note": "All key material is throwaway test data generated for vectors; it protects nothing and must never be used for real data.",
+  "plaintexts": {
+    "empty": {
+      "comment": null,
+      "filename": null,
+      "len": 0,
+      "sha384_hex": "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b",
+      "signature_algorithm": null
+    },
+    "meta": {
+      "comment": "QVault format vector",
+      "filename": "report.pdf",
+      "len": 1024,
+      "sha384_hex": "bd7443454c828292bdc435a095d5f71aa8724ec2ff6a0e08d25a11e0e417c6a903f566e9bdbb7b6cbfbfdc55c53ac766",
+      "signature_algorithm": null
+    },
+    "multi": {
+      "comment": null,
+      "filename": null,
+      "len": 200000,
+      "sha384_hex": "8044b00924d5cc247db52235d55752c4ddeced766f209ab58201103f60fdde2866e473ec7761f97dd4fbfd272b43b1a6",
+      "signature_algorithm": null
+    },
+    "signed-mldsa": {
+      "comment": null,
+      "filename": "signed.bin",
+      "len": 8192,
+      "sha384_hex": "ff66e7af350fe29624cd0741eccb2522ffcbaf63adc2df1af421e3824b5c7380ba9e8398f7e4a465a7e8d88113a216cd",
+      "signature_algorithm": "ml-dsa-65"
+    },
+    "signed-slh": {
+      "comment": null,
+      "filename": "signed-slh.bin",
+      "len": 8192,
+      "sha384_hex": "ff66e7af350fe29624cd0741eccb2522ffcbaf63adc2df1af421e3824b5c7380ba9e8398f7e4a465a7e8d88113a216cd",
+      "signature_algorithm": "slh-dsa-sha2-128s"
+    },
+    "single": {
+      "comment": null,
+      "filename": null,
+      "len": 100,
+      "sha384_hex": "3d20e33ba4d52a8c374878f1a624a907132264d0c831c64fc51ed8e1cdb75d11c3fc78d4c3cfbf99d7f0bea9829b725c",
+      "signature_algorithm": null
+    }
+  },
+  "provider": "QVault pure-Rust (RustCrypto)",
+  "spec": "docs/qvault-format.md section 16"
+}

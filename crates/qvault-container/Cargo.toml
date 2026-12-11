@@ -1,0 +1,16 @@
+[package]
+name = "qvault-container"
+description = "QVault encrypted container serialization and parsing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+qvault-core = { path = "../qvault-core", version = "0.1.0" }
+qvault-signatures = { path = "../qvault-signatures", version = "0.1.0" }
+zeroize = "1.8"

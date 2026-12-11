@@ -1,0 +1,29 @@
+[package]
+name = "qvault-cli"
+description = "QVault command-line interface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "qvault_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "qvault"
+path = "src/main.rs"
+
+[dependencies]
+qvault-container = { path = "../qvault-container", version = "0.1.0" }
+qvault-core = { path = "../qvault-core", version = "0.1.0" }
+qvault-keymanager = { path = "../qvault-keymanager", version = "0.1.0" }
+qvault-provider = { path = "../qvault-provider", version = "0.1.0" }
+clap = { version = "4.5", features = ["derive"] }
+hex = "0.4"
+rpassword = "7"
+zeroize = "1.8"

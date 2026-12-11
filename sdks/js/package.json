@@ -1,0 +1,18 @@
+{
+  "name": "@qvault/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JavaScript SDK for QVault post-quantum encrypted containers",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "scripts": {
+    "build:wasm": "wasm-bindgen --target nodejs --out-dir pkg ../target/wasm32-unknown-unknown/release/qvault_wasm.wasm && node -e \"require('fs').writeFileSync('pkg/package.json', JSON.stringify({type:'commonjs'}))\"",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/api.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
