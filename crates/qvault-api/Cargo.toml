@@ -16,7 +16,7 @@ path = "src/main.rs"
 
 [dependencies]
 axum = "0.8"
-base64 = "0.22"
+base64 = "0.23"
 qvault = { path = "../qvault", version = "0.1.0" }
 qvault-core = { path = "../qvault-core", version = "0.1.0" }
 serde = { version = "1", features = ["derive"] }
