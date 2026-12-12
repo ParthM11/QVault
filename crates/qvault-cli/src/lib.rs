@@ -2,7 +2,7 @@
 //!
 //! Commands: `keygen`, `keys`, `encrypt`, `decrypt`, `info`. Key arguments
 //! accept either a file path or a key-store name (see `docs/qvault-key-format.md`
-//! for protected keys). Passphrases come from `QVVAULT_PASSPHRASE` or an
+//! for protected keys). Passphrases come from `QVAULT_PASSPHRASE` (legacy `QVVAULT_PASSPHRASE` accepted) or an
 //! interactive prompt.
 
 use std::ffi::OsString;
@@ -183,17 +183,19 @@ struct Context<'a> {
     store: Option<KeyStore>,
 }
 
-/// Reads a passphrase from `QVVAULT_PASSPHRASE` or prompts interactively.
+/// Reads a passphrase from `QVAULT_PASSPHRASE` (legacy spelling
+/// `QVVAULT_PASSPHRASE` is still accepted) or prompts interactively.
 fn passphrase(prompt: &str, confirm: bool) -> Result<Zeroizing<Vec<u8>>, CliError> {
-    if let Ok(value) = std::env::var("QVVAULT_PASSPHRASE") {
+    let value = std::env::var("QVAULT_PASSPHRASE").or_else(|_| std::env::var("QVVAULT_PASSPHRASE"));
+    if let Ok(value) = value {
         if value.is_empty() {
-            return Err(usage("QVVAULT_PASSPHRASE is set but empty"));
+            return Err(usage("QVAULT_PASSPHRASE is set but empty"));
         }
         return Ok(Zeroizing::new(value.into_bytes()));
     }
     let first = rpassword::prompt_password(prompt).map_err(|e| {
         usage(format!(
-            "could not prompt for passphrase ({e}); set QVVAULT_PASSPHRASE instead"
+            "could not prompt for passphrase ({e}); set QVAULT_PASSPHRASE instead"
         ))
     })?;
     if first.is_empty() {
@@ -202,7 +204,7 @@ fn passphrase(prompt: &str, confirm: bool) -> Result<Zeroizing<Vec<u8>>, CliErro
     if confirm {
         let second = rpassword::prompt_password("confirm passphrase: ").map_err(|e| {
             usage(format!(
-                "could not prompt for passphrase ({e}); set QVVAULT_PASSPHRASE instead"
+                "could not prompt for passphrase ({e}); set QVAULT_PASSPHRASE instead"
             ))
         })?;
         if first != second {
@@ -579,7 +581,18 @@ where
     I: IntoIterator<Item = T>,
     T: Into<OsString> + Clone,
 {
-    let cli = Cli::try_parse_from(args).map_err(|e| usage(e.to_string()))?;
+    let cli = match Cli::try_parse_from(args) {
+        Ok(cli) => cli,
+        Err(e) => {
+            // clap models --help/--version as pseudo-errors that must print to
+            // stdout and exit successfully; real parse errors go to stderr.
+            if e.use_stderr() {
+                return Err(usage(e.to_string()));
+            }
+            println!("{e}");
+            return Ok(());
+        }
+    };
     let provider = OpenSslProvider::new();
     let store = KeyStore::open_default().ok();
     let ctx = Context {

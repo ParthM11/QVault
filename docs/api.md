@@ -31,10 +31,10 @@ Environment variables:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `QVVAULT_API_ADDR` | `127.0.0.1:8080` | Bind address |
-| `QVVAULT_API_TOKEN` | *(unset)* | Bearer token required on all requests |
+| `QVAULT_API_ADDR` | `127.0.0.1:8080` | Bind address |
+| `QVAULT_API_TOKEN` | *(unset)* | Bearer token required on all requests |
 
-If `QVVAULT_API_TOKEN` is unset, authentication is **disabled** — a
+If `QVAULT_API_TOKEN` is unset, authentication is **disabled** — a
 startup warning is printed. Always set it outside local development.
 
 ## Authentication
@@ -42,7 +42,7 @@ startup warning is printed. Always set it outside local development.
 When configured, every request must include:
 
 ```
-Authorization: Bearer <QVVAULT_API_TOKEN>
+Authorization: Bearer <QVAULT_API_TOKEN>
 ```
 
 Tokens are compared in constant time over their SHA-256 digests, so

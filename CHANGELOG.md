@@ -4,6 +4,17 @@ All notable changes to QVault will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once a stable release exists.
 
+## [Unreleased]
+
+### Fixed
+
+- `qvault --help` and `qvault --version` now print to stdout and exit 0
+  instead of printing an `error:` prefix and exiting 1 (clap help/version
+  pseudo-errors are no longer treated as parse failures).
+- Environment variables use the correct single-V spelling
+  (`QVAULT_PASSPHRASE`, `QVAULT_HOME`, `QVAULT_API_TOKEN`, `QVAULT_API_ADDR`);
+  the legacy double-V spellings remain accepted for backward compatibility.
+
 ## [0.1.0] - 2026-12-11
 
 First public release. Pre-1.0: the `.qvault` and `.qkey` formats are

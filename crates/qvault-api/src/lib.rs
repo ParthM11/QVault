@@ -295,7 +295,7 @@ impl IntoResponse for ApiError {
 
 /// Bearer-token authentication middleware.
 ///
-/// When `QVVAULT_API_TOKEN` is configured, every request must carry
+/// When `QVAULT_API_TOKEN` (legacy `QVVAULT_API_TOKEN`) is configured, every request must carry
 /// `Authorization: Bearer <token>`. Comparison is constant-time over the
 /// SHA-256 digests so token length and content do not leak through timing.
 async fn auth_middleware(State(state): State<AppState>, request: Request, next: Next) -> Response {

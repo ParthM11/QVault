@@ -31,7 +31,7 @@ No custom crypto. No black boxes. No key material ever leaves your machine unles
 # Install the CLI (build from source — see Development below)
 cargo install --path crates/qvault-cli
 
-# Create a protected keypair (asks for a passphrase, or set QVVAULT_PASSPHRASE)
+# Create a protected keypair (asks for a passphrase, or set QVAULT_PASSPHRASE)
 qvault keygen --algorithm ml-kem-768 --name alice
 
 # Encrypt a file for "alice"

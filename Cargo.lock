@@ -937,7 +937,7 @@ dependencies = [
 
 [[package]]
 name = "qvault"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault-container",
  "qvault-core",
@@ -946,7 +946,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-api"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "axum",
  "base64",
@@ -963,7 +963,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-bench"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault",
  "qvault-core",
@@ -971,7 +971,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-cli"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "clap",
  "hex",
@@ -985,7 +985,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-container"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault-core",
  "qvault-signatures",
@@ -994,14 +994,14 @@ dependencies = [
 
 [[package]]
 name = "qvault-core"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "zeroize",
 ]
 
 [[package]]
 name = "qvault-keymanager"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault-core",
  "qvault-provider",
@@ -1010,7 +1010,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-provider"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -1031,14 +1031,14 @@ dependencies = [
 
 [[package]]
 name = "qvault-signatures"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault-core",
 ]
 
 [[package]]
 name = "qvault-vectors"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "qvault",
  "qvault-core",
@@ -1049,7 +1049,7 @@ dependencies = [
 
 [[package]]
 name = "qvault-wasm"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "getrandom 0.2.17",
  "getrandom 0.4.4",

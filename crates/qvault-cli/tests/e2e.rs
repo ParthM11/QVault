@@ -455,3 +455,13 @@ fn store_signing_key_signs_and_verifies() {
     let stdout = String::from_utf8_lossy(&out.stdout);
     assert!(stdout.contains("signature: verified"), "stdout: {stdout}");
 }
+
+#[test]
+fn help_and_version_exit_successfully() {
+    // clap models --help/--version as pseudo-errors; they must surface as
+    // success, not as usage failures (regression test for the exit-code bug).
+    assert!(run_with_args(["qvault", "--help"]).is_ok());
+    assert!(run_with_args(["qvault", "--version"]).is_ok());
+    // A genuine parse error must still fail.
+    assert!(run_with_args(["qvault", "--definitely-not-a-flag"]).is_err());
+}

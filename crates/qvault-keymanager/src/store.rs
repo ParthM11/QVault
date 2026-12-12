@@ -89,12 +89,14 @@ impl KeyStore {
         })
     }
 
-    /// Opens the default store: `$QVVAULT_HOME/keys`, else `~/.qvault/keys`.
+    /// Opens the default store: `$QVAULT_HOME/keys`, else `~/.qvault/keys`.
     ///
-    /// `QVVAULT_HOME` overrides the entire `.qvault` directory (useful for
-    /// tests and multi-profile setups).
+    /// `QVAULT_HOME` overrides the entire `.qvault` directory (useful for
+    /// tests and multi-profile setups). The legacy double-V spelling
+    /// `QVVAULT_HOME` is still accepted for backward compatibility.
     pub fn open_default() -> Result<Self, StoreError> {
-        let base = std::env::var_os("QVVAULT_HOME")
+        let base = std::env::var_os("QVAULT_HOME")
+            .or_else(|| std::env::var_os("QVVAULT_HOME"))
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(PathBuf::from))
             .or_else(|| std::env::var_os("USERPROFILE").map(PathBuf::from))
