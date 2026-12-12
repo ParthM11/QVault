@@ -95,11 +95,12 @@ All SDKs share one API surface, one key encoding, and one test-vector suite — 
 - ✅ Private keys and plaintext are never sent to servers — the API rejects requests containing them
 - ✅ All parsers fuzz-tested; strict size limits before any allocation
 - ✅ Supply chain: `cargo audit`, `cargo deny` (licenses/bans/sources), CycloneDX SBOM in CI
+- ✅ Independent functional verification completed — see [`QVault-verification-report.md`](QVault-verification-report.md): full build, CLI round-trips, tamper/wrong-key rejection, Python/JS interop, and browser network-egress analysis. Note this is functional testing, **not** a security audit
 - ⚠️ **No independent security audit yet** — [`docs/audit-scope.md`](docs/audit-scope.md) defines what one must cover
 - ⚠️ Pre-1.0: `.qvault`/`.qkey` formats are approved for v0.1.0 but may evolve
 - ⚠️ OpenSSL backend is **not** FIPS-validated; we never claim otherwise
 
-Found a vulnerability? See [`SECURITY.md`](SECURITY.md) — please don't open public issues for it.
+**Community review and testing is welcome.** If you test QVault, we'd love your results — open an issue or PR with your verification report (see [`QVault-verification-report.md`](QVault-verification-report.md) for the format). Cryptographers and security researchers: the audit scope in [`docs/audit-scope.md`](docs/audit-scope.md) tells you exactly where to look. Found a vulnerability? See [`SECURITY.md`](SECURITY.md) — please don't open public issues for it.
 
 ## Repository tour
 
